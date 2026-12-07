@@ -23,6 +23,7 @@ Changelog
 
 - FSDP2 weight access accepts opt-in ``rollback=True`` to isolate staged aliases and coordinate recoverable local failures; callers retain backups to restore any values already published.
 - ``max`` calibration, and the algorithms that start from it, calibrate each weight once instead of again on every calibration batch, which cut Llama-3.1-8B's calibration time by a quarter with ``NVFP4_DEFAULT_CFG`` and by more than half with static NVFP4 or MSE-searched weights. Scales are unchanged, except that a native FP8 checkpoint's per-tensor-scaled weights now take theirs only from the float32-scaled weight that export encodes, as they already did without a forward loop.
+- ``local_hessian`` calibration now runs on a model distributed over several ranks, such as ``hf_ptq.py --use_fsdp2`` on several GPUs: with ``distributed_sync`` on (the default) it sums each weight's Hessian over the data-parallel ranks holding that weight, so they all pick the same weight scales. It is still refused with ``distributed_sync: false``.
 
 *Quantization - QAT / QAD*
 
