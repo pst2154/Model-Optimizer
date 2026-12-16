@@ -32,7 +32,8 @@ from .mask_reuse import (
     MaskReuseCalibrationError,
     canonical_prefill_threshold_scale_factor,
 )
-from .mask_reuse_benchmark import assess_mask_reuse_benchmark_gates
+from .mask_reuse_accuracy import protect_mask_reuse, refit_mask_reuse_for_accuracy
+from .mask_reuse_benchmark import assess_mask_reuse_benchmark_gates, summarize_mask_reuse_accuracy
 from .mask_reuse_compact import (
     CompactMaskReuseCapture,
     CompactMaskReuseCaptureSource,
@@ -78,7 +79,10 @@ __all__ = [
     "create_checkpoint_manifest",
     "load_compact_mask_reuse_captures",
     "load_topology_discovery_captures",
+    "protect_mask_reuse",
     "read_stable_file_snapshot",
+    "refit_mask_reuse_for_accuracy",
     "stable_file_sha256",
+    "summarize_mask_reuse_accuracy",
     "verify_checkpoint_manifest",
 ]

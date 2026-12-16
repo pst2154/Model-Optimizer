@@ -9,6 +9,7 @@ Changelog
 *Sparsity*
 
 - Added two-pass mask-reuse calibration with per-range work targets and replay-verified candidate export.
+- Added opt-in mask-reuse tools to limit attention mass dropped per head during calibration, protect trailing prefill queries, and compare accuracy on paired prompts.
 
 *Quantization - ONNX*
 
